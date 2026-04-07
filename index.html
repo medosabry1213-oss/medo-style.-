@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medo Style | حجز مباشر</title>
+    <style>
+        body { background-color: #000; color: #fff; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+        .page { display: flex; flex-direction: column; align-items: center; padding: 20px; min-height: 100vh; }
+        .card { background: #1a1a1a; border-radius: 20px; padding: 20px; width: 100%; max-width: 450px; text-align: center; border: 1px solid #333; margin-bottom: 15px; box-sizing: border-box; }
+        .schedule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .day-item { background: #222; padding: 10px; border-radius: 12px; border: 1px solid #333; font-size: 13px; }
+        .day-item.active { border-color: #f97316; background: #2d1a0e; box-shadow: 0 0 10px rgba(249, 115, 22, 0.2); }
+        .day-name { color: #f97316; font-weight: bold; display: block; }
+        input, select { width: 100%; padding: 15px; margin: 8px 0; border-radius: 12px; border: 1px solid #444; background: #222; color: #fff; text-align: center; font-size: 16px; box-sizing: border-box; outline: none; }
+        select { border-color: #f97316; color: #f97316; font-weight: bold; cursor: pointer; }
+        .btn-confirm { background: #f97316; color: white; padding: 18px; border-radius: 12px; width: 100%; border: none; font-weight: bold; font-size: 18px; cursor: pointer; margin-top: 10px; display: block; text-decoration: none; }
+        .btn-whatsapp { background: #25d366 !important; }
+        #countDisplay { font-size: 50px; color: #f97316; font-weight: bold; margin: 10px 0; display: block; }
+        .status-badge { padding: 8px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; margin-bottom: 10px; display: inline-block; }
+        .open { background: #15803d; } .closed { background: #b91c1c; }
+        .entry { background: #262626; padding: 15px; margin: 10px 0; border-radius: 12px; border-right: 5px solid #f97316; display: flex; justify-content: space-between; align-items: center; }
+        .timer-box { color: #25d366; font-family: monospace; font-weight: bold; font-size: 18px; }
+        .slot-time { background: #f97316; color: #000; padding: 2px 10px; border-radius: 6px; font-size: 14px; font-weight: bold; margin-top: 5px; display: inline-block; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+        <h1 style="color: #f97316; font-size: 35px; margin-bottom: 15px;">Medo Style</h1>
+        
+        <div class="card">
+            <div id="shopStatus" class="status-badge">جاري الفحص...</div>
+            <div class="schedule-grid">
+                <div class="day-item" id="d-5"><span class="day-name">الجمعة</span><span>1م : 1ص</span></div>
+                <div class="day-item" id="d-6"><span class="day-name">السبت</span><span>5م : 1ص</span></div>
+                <div class="day-item" id="d-0"><span class="day-name">الأحد</span><span>2م : 1ص</span></div>
+                <div class="day-item" id="d-1"><span class="day-name">الاثنين</span><span>إجازة</span></div>
+                <div class="day-item" id="d-2"><span class="day-name">الثلاثاء</span><span>1م : 1ص</span></div>
+                <div class="day-item" id="d-3"><span class="day-name">الأربعاء</span><span>2م : 1ص</span></div>
+                <div class="day-item" id="d-4"><span class="day-name">الخميس</span><span>5م : 1ص</span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin:0 0 10px 0;">احجز ميعادك 💇‍♂️</h3>
+            <input type="text" id="nameInp" placeholder="اسمك الثنائي">
+            <input type="tel" id="phoneInp" placeholder="رقم موبايلك">
+            <select id="timeSlot">
+                <option value="غير محدد">اختار ساعة الحضور...</option>
+                <option value="01:00 PM">01:00 PM</option>
+                <option value="02:00 PM">02:00 PM</option>
+                <option value="03:00 PM">03:00 PM</option>
+                <option value="04:00 PM">04:00 PM</option>
+                <option value="05:00 PM">05:00 PM</option>
+                <option value="06:00 PM">06:00 PM</option>
+                <option value="07:00 PM">07:00 PM</option>
+                <option value="08:00 PM">08:00 PM</option>
+                <option value="09:00 PM">09:00 PM</option>
+                <option value="10:00 PM">10:00 PM</option>
+                <option value="11:00 PM">11:00 PM</option>
+                <option value="12:00 AM">12:00 AM</option>
+            </select>
+            <button id="mainBtn" class="btn-confirm" onclick="addNewBooking()">تأكيد الحجز ✅</button>
+            <div class="contact-grid">
+                <a href="tel:01097281524" class="btn-confirm" style="margin:0; font-size:14px; padding:12px; text-align:center;">اتصال 📞</a>
+                <a href="https://wa.me/201097281524" target="_blank" class="btn-confirm btn-whatsapp" style="margin:0; font-size:14px; padding:12px; text-align:center;">واتساب 💬</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <p style="color: #888; margin:0">طابور الحجز الآن</p>
+            <span id="countDisplay">0</span>
+            <div id="listArea"></div>
+        </div>
+    </div>
+
+    <script>
+        const SHEETDB_URL = "https://sheetdb.io/api/v1/tujn5mc3tw0po"; 
+        const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScJqohBL7ms3mkt34ijSXwiDpqSxZDMLNrP_35CfMb3Ohd-fQ/formResponse";
+
+        function timeAgo(dateString) {
+            const diff = Math.floor((new Date() - new Date(dateString)) / 1000);
+            if (isNaN(diff) || diff < 0) return "00:00";
+            return `${Math.floor(diff/60).toString().padStart(2,'0')}:${(diff%60).toString().padStart(2,'0')}`;
+        }
+
+        async function refresh() {
+            try {
+                const res = await fetch(SHEETDB_URL + "?sort_by=Date&sort_order=asc&ts=" + new Date().getTime());
+                const data = await res.json();
+                const now = new Date();
+                const activeOnes = data.filter(i => (now - new Date(i.Date)) / 1000 / 60 < 60);
+
+                document.getElementById('countDisplay').innerText = activeOnes.length;
+                document.getElementById('listArea').innerHTML = activeOnes.map((i, idx) => {
+                    // قراءة الميعاد من أي عمود متاح
+                    let userSlot = i.Slot || i["الميعاد"] || i["الموعد"] || "غير محدد";
+                    return `
+                    <div class="entry" style="${idx === 0 ? 'background:#1d2e24; border-color:#25d366;' : ''}">
+                        <div style="text-align:right">
+                            <div style="font-weight:bold; font-size:18px;">${i.Name || i["الاسم"]}</div>
+                            <div class="slot-time">الميعاد: ${userSlot}</div>
+                        </div>
+                        ${idx === 0 ? `
+                            <div style="text-align:center">
+                                <span style="font-size:10px; color:#25d366; display:block">بدأ الآن</span>
+                                <span class="timer-box">${timeAgo(i.Date)}</span>
+                            </div>
+                        ` : '<span style="color:#888; font-size:12px;">انتظار ⏳</span>'}
+                    </div>`;
+                }).join('');
+            } catch (e) {}
+        }
+
+        async function addNewBooking() {
+            const n = document.getElementById('nameInp').value;
+            const p = document.getElementById('phoneInp').value;
+            const s = document.getElementById('timeSlot').value;
+            if(!n || !p || s === "غير محدد") return alert("أكمل بياناتك واختار الميعاد");
+
+            const btn = document.getElementById('mainBtn');
+            btn.innerText = "جاري الحجز..."; btn.disabled = true;
+
+            try {
+                const nowISO = new Date().toISOString();
+                // الأرقام الجديدة بتاعتك يا ميدو
+                const gBody = new URLSearchParams({
+                    'entry.1816827479': n,
+                    'entry.1834959471': p,
+                    'entry.1429257804': s
+                });
+                fetch(GOOGLE_FORM_URL, { method: 'POST', mode: 'no-cors', body: gBody });
+
+                await fetch(SHEETDB_URL, {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({"data":[{"Name":n,"Phone":p,"Date":nowISO, "Slot": s, "الميعاد": s}]})
+                });
+
+                alert("تم الحجز بنجاح لميعاد: " + s);
+                document.getElementById('nameInp').value = ""; document.getElementById('phoneInp').value = "";
+                refresh();
+            } catch (e) { alert("مشكلة في الشبكة"); }
+            finally { btn.innerText = "تأكيد الحجز ✅"; btn.disabled = false; }
+        }
+
+        function checkShop() {
+            const now = new Date(); const day = now.getDay(); const hr = now.getHours();
+            const sched = { 5:[13,25], 6:[17,25], 0:[14,25], 1:[0,0], 2:[13,25], 3:[14,25], 4:[17,25] };
+            let curH = (hr < 5) ? hr + 24 : hr;
+            const isOpen = sched[day] && curH >= sched[day][0] && curH < sched[day][1];
+            const status = document.getElementById('shopStatus');
+            status.innerText = isOpen ? "مفتوح الآن 🟢" : "مغلق حالياً 🔴";
+            status.className = "status-badge " + (isOpen ? "open" : "closed");
+            document.querySelectorAll('.day-item').forEach(d => d.classList.remove('active'));
+            if(document.getElementById('d-'+day)) document.getElementById('d-'+day).classList.add('active');
+        }
+
+        setInterval(refresh, 10000);
+        setInterval(checkShop, 60000);
+        window.onload = () => { refresh(); checkShop(); };
+    </script>
+</body>
+</html>
